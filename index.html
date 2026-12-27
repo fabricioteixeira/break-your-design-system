@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to (properly) break your design system</title>
+<meta name="description" content="Visual transcript of Fabricio Teixeira's talk for Adobe Max in October 2021. How to (properly) break your design system.">
+<link rel="canonical" href="https://breakyourdesignsystem.com/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://breakyourdesignsystem.com/">
+<meta property="og:site_name" content="How to (properly) break your design system">
+<meta property="og:title" content="How to (properly) break your design system">
+<meta property="og:description" content="Visual transcript of Fabricio Teixeira's talk for Adobe Max in October 2021. How to (properly) break your design system.">
+<meta property="og:image" content="https://breakyourdesignsystem.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="frame">
+<main class="page">
+<div id="shape-black-rect-3" class="el rect bg-black full"></div>
+<div id="shape-black-rect-2" class="el rect bg-black full"></div>
+<div id="shape-black-rect-1" class="el rect bg-black full"></div>
+<div id="shape-red-rect-1" class="el rect bg-red"></div>
+<div id="shape-black-circle-1" class="el circle bg-black"></div>
+<div id="shape-yellow-circle-1" class="el circle bg-yellow"></div>
+<div id="shape-yellow-circle-2" class="el circle bg-yellow"></div>
+<div id="shape-red-rect-2" class="el rect bg-red"></div>
+<div id="shape-blue-triangle-1" class="el triangle bg-blue"></div>
+<div id="shape-yellow-circle-3" class="el circle bg-yellow"></div>
+<div id="shape-red-circle-1" class="el circle bg-red"></div>
+<div id="shape-blue-circle-1" class="el circle bg-blue"></div>
+<div id="shape-yellow-circle-4" class="el circle bg-yellow"></div>
+<div id="shape-blue-pill-1" class="el pill bg-blue"></div>
+<div id="shape-red-pill-1" class="el pill bg-red"></div>
+<div id="shape-yellow-circle-5" class="el circle bg-yellow"></div>
+<div id="shape-red-rect-3" class="el rect bg-red"></div>
+<div id="shape-blue-triangle-2" class="el triangle bg-blue"></div>
+<div id="shape-yellow-circle-6" class="el circle bg-yellow"></div>
+<div id="shape-red-circle-2" class="el circle bg-red"></div>
+<div id="shape-blue-circle-2" class="el circle bg-blue"></div>
+<div id="shape-yellow-circle-7" class="el circle bg-yellow"></div>
+<div id="shape-blue-pill-2" class="el pill bg-blue"></div>
+<div id="shape-red-pill-2" class="el pill bg-red"></div>
+<div id="txt-title" class="el txt"><h1 class="t-heading">How to (properly) break your design system</h1></div>
+<div id="txt-byline" class="el txt"><p class="t-caption"><span class="gray">By Fabricio Teixeira</span></p></div>
+<div id="txt-early-days-lead" class="el txt"><p class="t-lead">In the early days</p></div>
+<div id="txt-early-days" class="el txt"><p class="t-body" style="--indent:140">   of my career in digital product design, I saw a lot of designers around me getting frustrated. They saw themselves as artists, as creators. As if design was about channeling a higher force to generate ideas — that may or may not see the light of day.<br><br>But what the work was asking them to do was quite different. Ninety percent of the job of a digital product designer is to think systematically about how a product will work: the rules, the requirements, the edge cases, the annotations, the hard work. </p></div>
+<div id="txt-design-school-aside" class="el txt"><p class="t-body"><span class="gray">(I think they don’t tell you that in design school because most people would drop out)</span></p></div>
+<div id="txt-systematic-brain" class="el txt"><p class="t-body">The truth is: You have to have a pretty systematic brain to be able to design digital products. Inspirational mood boards might look great on paper, but our job is to design products we can actually ship.</p></div>
+<div id="group-talk" class="el group fade">
+  <a id="pic-talk-preview" class="el pic" href="https://www.adobe.com/max/2021/sessions/how-to-properly-break-your-design-system-s190.html" target="_blank" rel="noopener noreferrer"><img src="images/talk-preview.gif" alt="Fabricio Teixeira speaking at Adobe Max 2021" loading="lazy" decoding="async"></a>
+  <div id="txt-talk-note" class="el txt"><p class="t-caption">This is a visual transcript of my talk at Adobe Max in October 2021. You can <a class="link-dotted" href="https://www.adobe.com/max/2021/sessions/how-to-properly-break-your-design-system-s190.html" target="_blank" rel="noopener noreferrer">watch the video version</a> if you prefer. </p></div>
+</div>
+<div id="txt-six" class="el txt"><p class="t-body" style="--indent:196"><span class="black">  , this quite vivid memory of my dad, who was an engineer at the time, designing the blueprint of our new home. I remember the smell of the graph paper, that lively choreography between pencil and ruler. Once the foundations were in place, my father would color code electric wiring, water pipes, annotate wall and foundation measurements on the side, write special instructions for the builders, so forth.</span></p><p class="t-body"><br></p><p class="t-body"><span class="black">That was probably my first exposure to a Design System: a set of patterns and rules documented in such a way that other people could use to build something.</span></p></div>
+<div id="txt-six-lead" class="el txt"><p class="t-lead"><span class="black">I remember when I was 6</span></p></div>
+<div id="pic-family-house" class="el pic"><img src="images/family-house.webp" alt="The finished family home, with a van parked in front" loading="lazy" decoding="async"></div>
+<div id="pic-house-construction-crew" class="el pic"><img src="images/house-construction-crew.webp" alt="Two workers mixing concrete at the construction site of the family home" loading="lazy" decoding="async"></div>
+<div id="pic-house-construction-walls" class="el pic"><img src="images/house-construction-walls.webp" alt="The first brick walls of the family home" loading="lazy" decoding="async"></div>
+<div id="txt-personal-system" class="el txt"><p class="t-body"><span class="black">A very personal system, I should say. Essentially, my father was designing the home where we would live for the following fifteen years or so.</span></p></div>
+<div id="pic-father-and-sons" class="el pic"><img src="images/father-and-sons.webp" alt="Fabricio’s father and his two sons sitting on a park bench" loading="lazy" decoding="async"></div>
+<div id="pic-brothers-trophy" class="el pic"><img src="images/brothers-trophy.webp" alt="Fabricio and his brother as kids, one of them holding a trophy" loading="lazy" decoding="async"></div>
+<div id="pic-brothers-christmas" class="el pic"><img src="images/brothers-christmas.webp" alt="Fabricio and his brother as kids, next to a Christmas tree" loading="lazy" decoding="async"></div>
+<div id="txt-archive-credit" class="el txt"><p class="t-caption align-right">Source: personal archive</p></div>
+<div id="txt-growing-up" class="el txt"><p class="t-body"><span class="black">Look, I don’t know about you all, but growing up is messy. My brother and I would run around the house and break things. We would move stuff around. Camp in the living room. Play basketball in the kitchen. Paint the walls yellow. All within that system my father had built. I’m really glad that house gave us a strong foundation, to cope with all the messiness of growing up.</span></p><p class="t-body"><br></p><p class="t-body"><span class="black">I got so excited about that idea that, growing up, <span class="strong">my favorite videogames were all about building stuff</span><span class="strong desktop-only-strong"> — theme parks, hospitals, roller coasters, entire cities. </span>Those games were all about building a system, understanding the relationships between multiple parts of that system, and then finding ways of optimizing it.</span></p></div>
+<a id="pic-simcity" class="el pic" href="https://en.wikipedia.org/wiki/SimCity" target="_blank" rel="noopener noreferrer"><img src="images/simcity.webp" alt="Screenshot of the game SimCity" loading="lazy" decoding="async"></a>
+<div id="pic-rollercoaster-back" class="el pic"><img src="images/rollercoaster-tycoon.webp" alt="" loading="lazy" decoding="async"></div>
+<a id="pic-age-of-empires" class="el pic" href="https://en.wikipedia.org/wiki/Age_of_Empires" target="_blank" rel="noopener noreferrer"><img src="images/age-of-empires.webp" alt="Screenshot of the game Age of Empires" loading="lazy" decoding="async"></a>
+<a id="pic-caesar" class="el pic" href="https://en.wikipedia.org/wiki/Caesar_(video_game)" target="_blank" rel="noopener noreferrer"><img src="images/caesar.webp" alt="Screenshot of the game Caesar" loading="lazy" decoding="async"></a>
+<div id="pic-hand-left" class="el pic"><img src="images/hand-left.webp" alt="" loading="lazy" decoding="async"></div>
+<div id="pic-hand-right" class="el pic"><img src="images/hand-right.webp" alt="" loading="lazy" decoding="async"></div>
+<a id="pic-rollercoaster" class="el pic" href="https://en.wikipedia.org/wiki/RollerCoaster_Tycoon" target="_blank" rel="noopener noreferrer"><img src="images/rollercoaster-tycoon.webp" alt="Screenshot of the game RollerCoaster Tycoon" loading="lazy" decoding="async"></a>
+<div id="pic-bauhaus-dessau" class="el pic"><img src="images/bauhaus-dessau.webp" alt="The Bauhaus building in Dessau" loading="lazy" decoding="async"></div>
+<div id="pic-aluminum-city-panels" class="el pic"><img src="images/aluminum-city-panels.webp" alt="Construction of the Aluminum City Terrace, next to its technical drawings" loading="lazy" decoding="async"></div>
+<div id="pic-aluminum-city-blueprint" class="el pic"><img src="images/aluminum-city-blueprint.webp" alt="Blueprint of the Aluminum City Terrace" loading="lazy" decoding="async"></div>
+<div id="txt-bauhaus-credits" class="el txt"><p class="t-caption"><span class="gray">(1) Bauhaus Dessau  · Photo: Alexander Kluge</span></p><p class="t-caption"><span class="gray">(2) (3) Aluminum City Terrace · Photo: Library of Congress</span></p></div>
+<div id="txt-bauhaus" class="el txt"><p class="t-body"><span class="white">During my design school years, I was obviously fascinated with the <a class="link-white" href="https://en.wikipedia.org/wiki/Bauhaus" target="_blank" rel="noopener noreferrer">Bauhaus</a>. No surprises when I found out later the name translates to “the house of building”. The focus of the Bauhaus was really on finding efficient ways of building things while maintaining clean and functional aesthetics.</span></p><p class="t-body"><br></p><p class="t-body"><span class="white">I’m sure you’re pretty familiar with the Bauhaus principles and how it has influenced a lot of the work we do as digital product designers. But I remember how three of those principles really stood out to me.</span></p></div>
+<div id="txt-principle-1" class="el txt"><p class="t-body">01<br>Form follows function<br><br>The shape of an object is based on its intended function. Nothing is decorative just for the sake of being decorative. Everything has a purpose.</p></div>
+<div id="txt-principle-2" class="el txt"><p class="t-body">02<br>Gesamtkunstwerk (“total work of art”)<br><br>The architect is responsible for the building's totality: shell, accessories, furnishings, wallpaper, fabrics, light fixtures. Every single detail matters to the overall experience.</p></div>
+<div id="txt-principle-3" class="el txt"><p class="t-body">03<br>Acknowledging the machine<br><br>The Bauhaus understood they needed to shift from hand-made crafts towards mass production in order to ship things at scale. They needed “the machine” (technology) to rebuild that society destroyed by the war at the time.</p></div>
+<div id="txt-reach-heading" class="el txt"><h2 class="t-heading">Systems thinking allows your work to reach more people.</h2></div>
+<div id="txt-reach" class="el txt"><p class="t-body"><span class="white">This idea that we embrace systems thinking; that technology allows our work to scale and reach more people... that has really influenced my journey as a designer. </span></p><p class="t-body"><br></p><p class="t-body"><span class="white">Over the last 16 years, I have had the privilege of shipping digital products for some of the smartest, largest brands out there. Brands that are all about massive scale and reach.</span></p></div>
+<div id="pic-client-logos" class="el pic"><img src="images/client-logos.webp" alt="Logos of Google, Samsung, Intel, Equinox, Mailchimp and Vistaprint" loading="lazy" decoding="async"></div>
+<div id="txt-work-and-co" class="el txt"><p class="t-body"><span class="white">At <a class="link-white" href="http://work.co/" target="_blank" rel="noopener noreferrer">Work &amp; Co</a>, in particular, we are creating digital products that millions of people use everyday. Products that can really stand the test of time. </span></p><p class="t-body"><br></p><p class="t-body"><span class="white">We’re integrating our work into our clients’ existing systems and workflows. We’re building digital products, but in many cases we’re also building entire design systems from scratch.</span></p></div>
+<div id="pic-work-examples" class="el pic"><img src="images/work-examples.webp" alt="Four digital products designed at Work &amp; Co" loading="lazy" decoding="async"></div>
+<div id="txt-work-credits" class="el txt"><p class="t-caption align-right"><span class="gray">(1) Panera in-store app (2) MTA Live Map (3) Virgin in-flight experience (4) Philz Coffee mobile app</span></p></div>
+<div id="txt-every-design-heading" class="el txt"><h2 class="t-heading">Every design is a system.</h2></div>
+<div id="txt-every-design" class="el txt"><p class="t-body"><span class="white">Although <a class="link-white" href="https://uxdesign.cc/tagged/design-systems" target="_blank" rel="noopener noreferrer">the term “design system” has become more popular over the last few years</a>, systems thinking in design has been around for a while. Whether we’re creating a color system for a brand, or a typographic system to create legibility. Or thinking about your interface as a system of components. In the end of the day, design systems allow brands to ship products <a class="link-white" href="https://uxdesign.cc/measuring-the-value-of-design-systems-1fe061d2ab30?sk=df224eb0bd6c28f89949eef7845ca3c8" target="_blank" rel="noopener noreferrer">faster, more consistently, and more efficiently</a>. You’re not just building the product, you’re building the factory, the conveyor belt, and the assembly instructions.</span></p><p class="t-body"><br></p><p class="t-body"><span class="white">But the trick with scale is making sure you don’t fall into the trap of repeating the same formula over and over. It’s not uncommon to see digital products that get so strict about following existing patterns that they struggle to differentiate from one another. It works, and people use it — but it feels like such an untapped opportunity. The system is so well established and so rigid that sometimes it’s hard to break the rules and play outside of those frames.</span></p></div>
+<div id="pic-stories" class="el pic"><img src="images/stories.webp" alt="Stories on Instagram, LinkedIn and Twitter, side by side" loading="lazy" decoding="async"></div>
+<div id="txt-stories-instagram" class="el txt"><p class="t-body align-center"><span class="white">Instagram stories</span></p></div>
+<div id="txt-stories-linkedin" class="el txt"><p class="t-body align-center"><span class="white">Linkedin stories</span></p></div>
+<div id="txt-stories-twitter" class="el txt"><p class="t-body align-center"><span class="white">Twitter stories</span></p></div>
+<div id="pic-venn-diagram" class="el pic"><img src="images/venn-diagram.webp" alt="Two overlapping circles" loading="lazy" decoding="async"></div>
+<div id="txt-build-heading" class="el txt"><h2 class="t-heading phone-body">Build  <br>the system</h2></div>
+<div id="txt-break-heading" class="el txt"><h2 class="t-heading phone-body align-right">Break <br>the system</h2></div>
+<div id="group-balance" class="el group fade">
+  <div id="txt-balance-question" class="el txt"><p class="t-body align-center">How does one find that balance?</p></div>
+</div>
+<a id="pic-expressive-design-systems" class="el pic" href="https://www.yeseniaperezcruz.com/expressive-design-systems" target="_blank" rel="noopener noreferrer"><img src="images/expressive-design-systems.webp" alt="The book Expressive Design Systems, by Yesenia Perez-Cruz" loading="lazy" decoding="async"></a>
+<div id="txt-expressive" class="el txt"><p class="t-body"><span class="black">In her book about <a class="link-black" href="https://www.yeseniaperezcruz.com/expressive-design-systems" target="_blank" rel="noopener noreferrer">Expressive Design Systems</a>, <a class="link-black" href="https://www.yeseniaperezcruz.com/" target="_blank" rel="noopener noreferrer">Yesenia Perez-Cruz</a> talks about how to build design systems that not only maintain harmony across your products, but also accommodate inspiration and experimentation. </span></p><p class="t-body"><br></p><p class="t-body"><span class="black">It’s this idea that once you solve for common design patterns, you free up your team to focus on new and unique challenges. Make sure to check the work of <a class="link-black" href="https://jina.design/" target="_blank" rel="noopener noreferrer">Jina Anne</a> as well, who's been really pushing our industry's thinking when it comes to design systems.</span></p></div>
+<div id="txt-my-case" class="el txt"><p class="t-body"><span class="black">In my case, it wasn’t that hard for me to find that balance. While the Bauhaus was a great reference point when thinking about scale, as a designer born in South America it’s always been easier for me to bring a less Eurocentric point of view to my work. It was just a matter of looking around myself and paying attention.</span></p></div>
+<div id="pic-world-map-brazil" class="el pic"><img src="images/world-map-brazil.webp" alt="World map with a pin on Brazil" loading="lazy" decoding="async"></div>
+<div id="pic-ginga" class="el pic"><img src="images/ginga.webp" alt="Ginga" loading="lazy" decoding="async"></div>
+<div id="txt-ginga-intro" class="el txt"><p class="t-body"><span class="black">Back home, in Brazil, we have this concept of “Ginga”. The term Ginga is a bit hard to translate. It means ‘a cool way of moving, freely and loosely’. </span></p></div>
+<div id="video-soccer" class="el video"><iframe src="https://player.vimeo.com/video/638239031?autoplay=1&amp;muted=1&amp;loop=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=fb4" title="Soccer moves" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div id="pic-capoeira" class="el pic"><img src="images/capoeira.webp" alt="A group of men playing capoeira" loading="lazy" decoding="async"></div>
+<div id="track-ginga" class="el group track">
+  <div id="txt-ginga" class="el txt stick"><p class="t-body"><span class="black"><span class="strong">You can find Ginga in many different aspects of the Brazilian culture. </span>From our famous soccer moves, to our roots in African culture that have influenced our dance and music, to our art that is very organic and fluid, our curvy architecture, all the way to our colorful advertising and graphic design work. There’s always an element of unpredictability, this visceral feeling of anarchy that can be hard to classify or anticipate sometimes. And as they say: the place where you grow up and the art that surrounds you, ends up shaping you.</span></p></div>
+</div>
+<div id="video-parabelo" class="el video"><iframe src="https://www.youtube.com/embed/e0UEsriM35I?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=e0UEsriM35I&amp;controls=1&amp;rel=0&amp;playsinline=1&amp;iv_load_policy=3" title="Grupo Corpo - Parabelo | 1997" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div id="txt-grupo-corpo-credit" class="el txt"><p class="t-caption">Grupo Corpo</p><p class="t-caption">Parabelo, 1997</p></div>
+<div id="pic-abaporu" class="el pic"><img src="images/abaporu.webp" alt="Abaporu, a painting by Tarsila do Amaral" loading="lazy" decoding="async"></div>
+<div id="group-unmute" class="el group">
+  <div id="txt-unmute" class="el txt"><p class="t-caption align-center"><span class="black">Unmute for full glory</span></p></div>
+  <div id="pic-arrow" class="el pic"><img src="images/arrow.webp" alt="" loading="lazy" decoding="async"></div>
+</div>
+<div id="txt-abaporu-credit" class="el txt"><p class="t-caption">Tarsila do Amaral, Abaporu <br>Photo: Tamara Alff</p></div>
+<div id="pic-niemeyer-museum" class="el pic"><img src="images/niemeyer-museum.webp" alt="The Oscar Niemeyer Museum" loading="lazy" decoding="async"></div>
+<div id="txt-niemeyer-credit" class="el txt"><p class="t-caption">Oscar Niemeyer Museum<br>Photo: Mario Duran-Ortiz</p></div>
+<div id="pic-havaianas" class="el pic"><img src="images/havaianas.webp" alt="Colorful illustration by Adhemas Baptista for Havaianas" loading="lazy" decoding="async"></div>
+<div id="txt-havaianas-credit" class="el txt"><p class="t-caption">Adhemas Baptista for Havaianas, 2004</p></div>
+<div id="track-lina" class="el group track">
+  <div id="txt-lina" class="el txt stick"><p class="t-body"><span class="black regular">I remember when I first saw the work of Brazilian architect <a class="link-black" href="https://en.wikipedia.org/wiki/Lina_Bo_Bardi" target="_blank" rel="noopener noreferrer">Lina Bo Bardi</a>: you can clearly see the pieces of system and how they hold together. But then there’s always something unexpected, unpredictable.<br><br>She always finds a way to break the system she created. To add something organic in the middle of very precise and sharp lines.</span></p></div>
+</div>
+<div id="pic-sesc-pompeia" class="el pic"><img src="images/sesc-pompeia.webp" alt="SESC Pompéia, by Lina Bo Bardi" loading="lazy" decoding="async"></div>
+<div id="txt-sesc-credit-1" class="el txt"><p class="t-caption">Lina Bo Bardi<br>SESC Pompéia<br>Photo: Markus Lanz</p></div>
+<div id="pic-sesc-pompeia-window" class="el pic"><img src="images/sesc-pompeia-window.webp" alt="Irregular window at SESC Pompéia, by Lina Bo Bardi" loading="lazy" decoding="async"></div>
+<div id="txt-sesc-credit-2" class="el txt"><p class="t-caption">Lina Bo Bardi<br>SESC Pompéia <br>Photo: Nelson Kon</p></div>
+<div id="txt-ruskin" class="el txt"><h2 class="t-heading">“When we build, let us think that we build forever. Let it not be for present delight nor for present use alone. Let it be such work that our descendants will thank us for.”</h2></div>
+<div id="txt-ruskin-credit" class="el txt"><p class="t-body">— John Ruskin</p></div>
+<div id="txt-ephemeral" class="el txt"><p class="t-body">I know that we tend to think about digital products as pretty ephemeral. But how can we create moments people will remember? How can we refuse oblivion? How can we bring more eternal qualities to the digital products we ship?</p><p class="t-body"><br></p><p class="t-body">In the video below, I'd like to show you a few examples of how these signature moments are baked into the products my colleagues and I design and build at Work &amp; Co.</p></div>
+<div id="video-moments" class="el video"><iframe src="https://player.vimeo.com/video/638194652?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;color=fb4" title="Design Systems" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div id="pic-signature-moments" class="el pic"><img src="images/signature-moments.webp" alt="Six screens of products designed at Work &amp; Co" loading="lazy" decoding="async"></div>
+<div id="txt-product-of-love" class="el txt"><p class="t-body">I like to think about these unexpected signature moments as a product of love. It’s never about breaking the system for lack of discipline or oversight. That’s irresponsible. It’s about loving and understanding the system so well, and so much, that you feel an urge to push it further.</p></div>
+<div id="txt-product-of-love-heading" class="el txt"><h2 class="t-heading">Breaking the system as a product of love.</h2></div>
+<div id="txt-tip-1" class="el txt"><p class="t-body">01</p><p class="t-body">Remember that form <span class="italic">follows</span> function</p><p class="t-body"><br></p><p class="t-body">You’ll want to have a strong, rational case when you start sharing those ideas with your team.</p></div>
+<div id="txt-tip-2" class="el txt"><p class="t-body">02</p><p class="t-body">Don’t create silos</p><p class="t-body"><br></p><p class="t-body">Designers who are generalists tend to be more successful when breaking the system. When you’re thinking about all aspects of the experience — UX, copy, motion, visuals — you have more control over making it all work together to deliver magical moments. </p></div>
+<div id="txt-tip-3" class="el txt"><p class="t-body">03</p><p class="t-body">Acknowledge the machine</p><p class="t-body"><br></p><p class="t-body">Bring technology into every step of the process (whether you are a designer who knows how to code or you simply understand the importance of bringing engineers from day one) —that way you have better chances of landing on signature moments that are feasible, viable, and accessible.</p></div>
+<div id="txt-closing" class="el txt"><p class="t-body"><span class="black">Finding the balance between creating the rules and breaking the rules is no easy task. And that’s exactly what makes it fascinating. There is a secret world, concealed, right there, right at that intersection. </span></p><p class="t-body"><br></p><p class="t-body"><span class="black">The intersection between scale and uniqueness.</span></p><p class="t-body"><span class="black">The Bauhaus and the Ginga.</span></p><p class="t-body"><span class="black">The rules and the exceptions.</span></p><p class="t-body"><br></p><p class="t-body"><span class="black">Documenting your design system is extremely important, and will always be. You’re never going to be able to break the rules until you really understand them. But users of your product will never experience your <span class="desktop-only-strong strong italic">system</span>. They will experience the <span class="desktop-only-strong strong italic">space</span> you’re creating.</span></p><p class="t-body"><br></p><p class="t-body"><span class="black">User experience, as well as life, is messy. It’s subjective. It’s chaotic. Trying to create a system around every single part of your product is an illusion. Make sure you leave room for serendipity, and joy. That’s the type of space people want to live in.</span></p></div>
+<div id="pic-family-house-end" class="el pic"><img src="images/family-house.webp" alt="" loading="lazy" decoding="async"></div>
+<div id="pic-father-and-sons-end" class="el pic"><img src="images/father-and-sons.webp" alt="" loading="lazy" decoding="async"></div>
+<div id="pic-brothers-christmas-end" class="el pic"><img src="images/brothers-christmas.webp" alt="" loading="lazy" decoding="async"></div>
+<div id="pic-brothers-trophy-end" class="el pic"><img src="images/brothers-trophy.webp" alt="" loading="lazy" decoding="async"></div>
+<div id="txt-bio" class="el txt"><p class="t-body"><span class="black">Fabricio Teixeira (he/him) is a designer at <a class="link-black" href="http://work.co" target="_blank" rel="noopener noreferrer">Work &amp; Co</a> and the founder of the <a class="link-black" href="http://uxdesign.cc" target="_blank" rel="noopener noreferrer">UX Collective</a>. Based in Brooklyn, NY. You can follow him on <a class="link-black" href="http://twitter.com/fabriciot" target="_blank" rel="noopener noreferrer">Twitter</a> or connect with him on <a class="link-black" href="https://www.linkedin.com/in/fabricioteixeira/" target="_blank" rel="noopener noreferrer">Linkedin</a>.</span></p></div>
+<a id="pic-fabricio-teixeira" class="el pic" href="http://twitter.com/fabriciot" target="_blank" rel="noopener noreferrer"><img src="images/fabricio-teixeira.webp" alt="Portrait of Fabricio Teixeira" loading="lazy" decoding="async"></a>
+<div id="txt-donation" class="el txt"><p class="t-caption">The stipend received for this talk has been donated to <a class="link-dotted" href="https://www.instagram.com/uxparaminaspretas/" target="_blank" rel="noopener noreferrer">UX Para Minas Pretas</a> (UX For Black Women), a Brazilian organization focused on promoting equity of Black women in the tech industry through initiatives of action, empowerment, and knowledge sharing.</p></div>
+<div id="txt-typeface" class="el txt"><p class="t-caption">Typeface: <a class="link-dotted" href="https://rsms.me/inter/" target="_blank" rel="noopener noreferrer">Inter by Rasmus Andersson</a></p></div>
+</main>
+</div>
+<button class="scroll-arrow is-hidden" type="button" aria-label="Scroll down"><svg viewBox="0 0 38 22" aria-hidden="true"><path d="M2 2l17 17L36 2"/></svg></button>
+</body>
+</html>

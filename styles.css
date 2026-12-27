@@ -1,0 +1,338 @@
+/* Every element is placed by five numbers, in design pixels:
+   --x --y (position), --w --h (size), --z (stacking).
+   Desktop is a 1024px column inside a 1440px design. Phone is a 320px design. */
+
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-ext.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:Inter;src:url(fonts/inter-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --k:1;                                         /* scale of the whole design */
+  --left:max(208px, calc(50% - 512px));          /* left edge of the column */
+}
+*{box-sizing:border-box}
+html{background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#a2a2a2}
+
+.page{position:relative;height:19858px;background:#fff;overflow:hidden;overflow:clip}
+.el{position:absolute;left:calc(var(--left) + var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);height:calc(var(--h)*1px);z-index:var(--z)}
+.full{left:0;width:100%}
+.group .el{left:calc(var(--x)*1px)}
+
+/* Shapes */
+.circle{border-radius:50%}
+.pill{border-radius:999px}
+.triangle{clip-path:polygon(50% 0,0 100%,100% 100%)}
+.bg-yellow{background:#ffb400}
+.bg-red{background:#f00000}
+.bg-blue{background:#1f00fe}
+.bg-black{background:#000}
+
+/* Pictures and videos */
+.pic{display:block;transform:rotate(var(--r,0deg))}
+.pic img,.video iframe{display:block;width:100%;height:100%;border:0}
+.video{background:#000;overflow:hidden}
+
+/* Text */
+.txt{white-space:pre-wrap;overflow-wrap:break-word;font-feature-settings:"dlig" 0,"hlig" 0,"liga" 0,"rlig" 0,"smcp" 0}
+.txt p,.txt h1,.txt h2{margin:0;font-weight:400;text-indent:calc(var(--indent,0)*1px)}
+.t-heading{color:#fff;font-family:Inter,sans-serif;font-size:48px;line-height:56px;letter-spacing:-1.8px}
+.t-body{color:#fff;font-family:Inter,sans-serif;font-size:16px;line-height:24px;letter-spacing:-.8px}
+.t-caption{color:#666;font-family:"EB Garamond",serif;font-size:15px;line-height:18px}
+.t-lead{color:#ffb400;font-family:Inter,sans-serif;font-size:16px;line-height:22px;letter-spacing:-.6px;text-transform:uppercase;font-variation-settings:"wght" 600}
+.align-center{text-align:center}
+.align-right{text-align:right}
+.black{color:#000}
+.white{color:#fff}
+.gray{color:#969696}
+.strong{font-variation-settings:"wght" 550}
+.regular{font-variation-settings:"wght" 400}
+.italic{font-style:italic}
+
+/* Links inside text */
+.txt a{text-decoration:none;background:linear-gradient(var(--line),var(--line)) 0 100%/1px var(--line-h) repeat-x;padding-bottom:var(--line-h);color:var(--ink)}
+.txt a *{color:inherit}
+.link-white{--ink:#fff;--line:#0080ff;--line-h:2px}
+.link-white:hover{--ink:#0080ff;--line:transparent}
+.link-gray{--ink:#969696;--line:transparent;--line-h:1px}
+.link-gray:hover{--ink:#fff}
+.link-black{--ink:#000;--line:#000;--line-h:2px}
+.txt a.link-dotted{--ink:#666;--line-h:1px;background:linear-gradient(90deg,#666 50%,transparent 50%) 0 100%/2px 1px repeat-x}
+.txt a.link-dotted:hover{--ink:#000;background:linear-gradient(#000,#000) 0 100%/1px 1px repeat-x}
+
+/* Scroll effects (desktop). script.js drives .fade and #group-unmute */
+.stick{position:sticky;top:100px}
+.track{pointer-events:none}
+.track>*{pointer-events:auto}
+
+/* "Scroll down" arrow */
+.scroll-arrow{position:fixed;left:50%;bottom:14px;width:72px;height:36px;margin:0 0 0 -36px;padding:7px 17px;border:0;background:none;cursor:pointer;z-index:1000;transition:visibility .4s ease-out,transform .3s ease}
+.scroll-arrow svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:3;animation:nudge 1.2s linear .4s infinite alternate}
+.scroll-arrow.is-hidden{transform:translateY(50px);visibility:hidden}
+.scroll-arrow.is-hidden svg{animation-play-state:paused}
+@keyframes nudge{to{transform:translateY(7px)}}
+
+/* Positions: desktop */
+#shape-yellow-circle-1{--x:-615;--y:138;--w:672;--h:672;--z:308}
+#shape-black-rect-1{--x:-384;--y:-7;--w:1792;--h:1302;--z:307}
+#shape-black-circle-1{--x:396;--y:138;--w:672;--h:672;--z:310}
+#shape-red-rect-1{--x:731;--y:138;--w:1330;--h:672;--z:309}
+#txt-title{--x:185;--y:434;--w:522;--h:112;--z:311}
+#txt-early-days-lead{--x:187;--y:640;--w:316;--h:22;--z:312}
+#txt-early-days{--x:187;--y:640;--w:316;--h:336;--z:313}
+#txt-design-school-aside{--x:187;--y:1008;--w:316;--h:48;--z:314}
+#txt-systematic-brain{--x:187;--y:1086;--w:316;--h:120;--z:315}
+#txt-six-lead{--x:188;--y:1378;--w:314;--h:22;--z:316}
+#txt-six{--x:187;--y:1376;--w:316;--h:360;--z:317}
+#pic-family-house{--x:-148;--y:2306;--w:558;--h:460;--z:318}
+#pic-father-and-sons{--x:-148;--y:2786;--w:712;--h:460;--z:319}
+#pic-brothers-christmas{--x:584;--y:2787;--w:588;--h:460;--z:320}
+#pic-brothers-trophy{--x:857;--y:2307;--w:315;--h:460;--z:321}
+#pic-house-construction-crew{--x:-148;--y:1826;--w:742;--h:460;--z:322}
+#pic-house-construction-walls{--x:614;--y:1826;--w:558;--h:460;--z:323}
+#txt-personal-system{--x:501;--y:2489;--w:257;--h:96;--z:324}
+#txt-growing-up{--x:187;--y:3337;--w:315;--h:408;--z:325}
+#pic-caesar{--x:353;--y:3947;--w:309;--h:210;--z:327;--r:20deg}
+#pic-age-of-empires{--x:37;--y:3862;--w:310;--h:210;--z:328;--r:10deg}
+#pic-rollercoaster{--x:648;--y:4118;--w:309;--h:210;--z:329;--r:40deg}
+#pic-simcity{--x:-289;--y:3835;--w:309;--h:210;--z:330}
+#pic-hand-right{--x:845;--y:4045;--w:86;--h:209;--z:331}
+#pic-hand-left{--x:943;--y:4033;--w:80;--h:196;--z:326}
+#pic-rollercoaster-back{--x:-612;--y:3836;--w:307.65;--h:209.09;--z:332}
+#shape-black-rect-2{--x:-384;--y:4624;--w:1792;--h:5714;--z:306}
+#pic-bauhaus-dessau{--x:-208;--y:4624;--w:730;--h:501;--z:333}
+#pic-aluminum-city-panels{--x:-208;--y:5126;--w:730;--h:355;--z:334}
+#txt-bauhaus{--x:692;--y:4714;--w:313;--h:312;--z:335}
+#txt-reach{--x:19;--y:7401;--w:315;--h:216;--z:336}
+#pic-client-logos{--x:415;--y:7418;--w:546;--h:182;--z:337}
+#txt-work-and-co{--x:19;--y:7916;--w:315;--h:240;--z:338}
+#pic-work-examples{--x:354;--y:7919;--w:680;--h:385;--z:339}
+#txt-every-design-heading{--x:19;--y:8581;--w:566;--h:56;--z:340}
+#txt-talk-note{--x:0;--y:149;--w:234;--h:54;--z:415}
+#txt-every-design{--x:19;--y:8699;--w:315;--h:576;--z:341}
+#pic-stories{--x:354;--y:9017;--w:650;--h:407;--z:342}
+#txt-stories-instagram{--x:355;--y:9444;--w:189;--h:24;--z:343}
+#txt-stories-linkedin{--x:586;--y:9444;--w:189;--h:24;--z:344}
+#txt-stories-twitter{--x:817;--y:9444;--w:189;--h:24;--z:345}
+#pic-venn-diagram{--x:20;--y:9819;--w:985;--h:595;--z:346}
+#txt-build-heading{--x:19;--y:9668;--w:566;--h:112;--z:347}
+#txt-break-heading{--x:440;--y:9668;--w:566;--h:112;--z:348}
+#txt-balance-question{--x:0;--y:0;--w:155;--h:48;--z:349}
+#pic-expressive-design-systems{--x:19;--y:10576;--w:208;--h:137;--z:350}
+#txt-expressive{--x:18;--y:10733;--w:316;--h:312;--z:351}
+#txt-my-case{--x:18;--y:11074;--w:316;--h:168;--z:352}
+#pic-world-map-brazil{--x:354;--y:11079;--w:650;--h:365.46;--z:353}
+#pic-ginga{--x:354;--y:11464;--w:650;--h:365.46;--z:354}
+#pic-capoeira{--x:354;--y:12235;--w:650;--h:365;--z:355}
+#pic-abaporu{--x:354;--y:13006;--w:650;--h:365;--z:356}
+#pic-niemeyer-museum{--x:354;--y:13391;--w:650;--h:365;--z:357}
+#pic-sesc-pompeia{--x:355;--y:14161;--w:650;--h:365;--z:358}
+#pic-sesc-pompeia-window{--x:355;--y:14547;--w:650;--h:365;--z:359}
+#shape-black-rect-3{--x:-384;--y:15002;--w:1792;--h:3242;--z:305}
+#txt-ruskin{--x:19;--y:15281.5;--w:986;--h:224;--z:360}
+#txt-ruskin-credit{--x:19;--y:15536.5;--w:986;--h:24;--z:361}
+#txt-ephemeral{--x:354;--y:15682.5;--w:315;--h:264;--z:362}
+#pic-signature-moments{--x:19;--y:16547.5;--w:986;--h:555;--z:363}
+#txt-product-of-love{--x:355;--y:17192.5;--w:315;--h:168;--z:364}
+#txt-product-of-love-heading{--x:20;--y:17485.5;--w:483;--h:112;--z:365}
+#shape-yellow-circle-2{--x:19;--y:17663;--w:167;--h:167;--z:366}
+#shape-yellow-circle-3{--x:354;--y:17659;--w:167;--h:167;--z:369}
+#shape-yellow-circle-4{--x:690;--y:17663;--w:167;--h:167;--z:372}
+#shape-red-rect-2{--x:36;--y:17742;--w:85;--h:85;--z:367}
+#shape-blue-triangle-1{--x:75;--y:17750;--w:107;--h:80;--z:368}
+#shape-red-circle-1{--x:354;--y:17688;--w:117;--h:117;--z:370}
+#shape-blue-circle-1{--x:375;--y:17730;--w:74;--h:75;--z:371}
+#shape-blue-pill-1{--x:770;--y:17725;--w:106;--h:43;--z:373}
+#shape-red-pill-1{--x:676;--y:17787;--w:106;--h:43;--z:374}
+#txt-tip-1{--x:19;--y:17863;--w:272;--h:144;--z:375}
+#txt-tip-2{--x:354;--y:17863;--w:277;--h:240;--z:376}
+#txt-tip-3{--x:689;--y:17863;--w:279;--h:264;--z:377}
+#txt-closing{--x:19;--y:18333;--w:334;--h:552;--z:378}
+#pic-family-house-end{--x:20;--y:18941.5;--w:364;--h:300;--z:379}
+#pic-father-and-sons-end{--x:404;--y:18942.5;--w:465;--h:300;--z:380}
+#pic-brothers-trophy-end{--x:888;--y:18942.5;--w:205;--h:300;--z:381}
+#pic-brothers-christmas-end{--x:1113;--y:18942.5;--w:383;--h:300;--z:382}
+#txt-bio{--x:185;--y:19625;--w:639;--h:48;--z:383}
+#pic-fabricio-teixeira{--x:19;--y:19617;--w:147;--h:147;--z:384}
+#shape-yellow-circle-5{--x:19;--y:6406;--w:167;--h:167;--z:385}
+#shape-red-rect-3{--x:36;--y:6485;--w:85;--h:85;--z:386}
+#shape-blue-triangle-2{--x:75;--y:6493;--w:107;--h:80;--z:387}
+#shape-yellow-circle-6{--x:354;--y:6406;--w:167;--h:167;--z:388}
+#shape-red-circle-2{--x:354;--y:6435;--w:117;--h:117;--z:389}
+#shape-blue-circle-2{--x:375;--y:6477;--w:74;--h:75;--z:390}
+#shape-yellow-circle-7{--x:687;--y:6410;--w:167;--h:167;--z:391}
+#shape-blue-pill-2{--x:770;--y:6472;--w:106;--h:43;--z:392}
+#shape-red-pill-2{--x:676;--y:6534;--w:106;--h:43;--z:393}
+#txt-principle-1{--x:19;--y:6610;--w:271;--h:168;--z:394}
+#txt-principle-2{--x:354;--y:6610;--w:279;--h:192;--z:395}
+#txt-principle-3{--x:689;--y:6610;--w:287;--h:216;--z:396}
+#txt-archive-credit{--x:907;--y:3257;--w:265;--h:18;--z:397}
+#txt-bauhaus-credits{--x:-208;--y:5986;--w:407;--h:36;--z:398}
+#pic-aluminum-city-blueprint{--x:-208;--y:5480;--w:730;--h:487;--z:399}
+#txt-work-credits{--x:409;--y:8323;--w:625;--h:18;--z:400}
+#txt-ginga-intro{--x:18;--y:11459;--w:316;--h:96;--z:401}
+#txt-ginga{--x:0;--y:0;--w:316;--h:288;--z:402}
+#txt-lina{--x:0;--y:0;--w:316;--h:216;--z:403}
+#txt-reach-heading{--x:19;--y:7199;--w:651;--h:112;--z:404}
+#txt-byline{--x:186;--y:560;--w:348;--h:18;--z:405}
+#video-moments{--x:19;--y:16003;--w:986;--h:552;--z:406}
+#txt-grupo-corpo-credit{--x:1024;--y:12949;--w:174;--h:36;--z:407}
+#txt-abaporu-credit{--x:1024;--y:13335;--w:174;--h:36;--z:408}
+#txt-niemeyer-credit{--x:1024;--y:13714;--w:174;--h:36;--z:409}
+#txt-havaianas-credit{--x:1024;--y:14099;--w:174;--h:36;--z:410}
+#txt-sesc-credit-1{--x:1024;--y:14478;--w:174;--h:54;--z:411}
+#txt-sesc-credit-2{--x:1024;--y:14858;--w:174;--h:54;--z:412}
+#txt-typeface{--x:185;--y:19746;--w:240;--h:18;--z:413}
+#pic-havaianas{--x:354;--y:13776;--w:650;--h:364;--z:414}
+#pic-talk-preview{--x:0;--y:0;--w:234;--h:132;--z:416}
+#video-parabelo{--x:354;--y:12620;--w:650;--h:365;--z:303}
+#video-soccer{--x:354;--y:11849;--w:650;--h:365;--z:304}
+#txt-unmute{--x:0;--y:0;--w:83;--h:36;--z:301}
+#pic-arrow{--x:41;--y:48;--w:24;--h:27;--z:302}
+#txt-donation{--x:185;--y:19690;--w:575;--h:54;--z:417}
+#group-talk{--x:-177;--y:1227;--w:234;--h:203;--z:416}
+#group-balance{--x:437;--y:10097;--w:155;--h:48;--z:349}
+#group-unmute{--x:354;--y:12884;--w:83;--h:75;--z:302}
+#track-ginga{--x:18;--y:11843;--w:316;--h:2279;--z:402}
+#track-lina{--x:18;--y:14162;--w:316;--h:751;--z:403}
+
+/* Tablets show the whole 1440px design, scaled to fit */
+@media (min-width:768px) and (max-width:1439px) and (pointer:coarse){
+  :root{--k:tan(atan2(100vw,1440px));--left:208px}
+  .page{width:1440px;zoom:var(--k)}
+}
+
+/* Positions: phone. The 320px design is scaled up to the width of the screen */
+@media (max-width:767px){
+  :root{--k:tan(atan2(100vw,320px));--left:0px}
+  .frame{height:calc(17628*100vw/320);overflow:hidden;overflow:clip}
+  .page{width:320px;height:17628px;transform:scale(var(--k));transform-origin:0 0}
+  .t-heading{font-size:30px;line-height:36px}
+  .phone-body{font-size:16px;line-height:24px;letter-spacing:-.8px}
+  .full{left:calc(var(--x)*1px);width:calc(var(--w)*1px)}
+  .group{display:contents}
+  .stick{position:absolute}
+  .group .el{top:calc(var(--y)*1px)}
+  .desktop-only-strong{font-variation-settings:"wght" 400;font-style:normal}
+  .scroll-arrow{bottom:8px;width:44px;height:32px;margin-left:-24px;padding:10px 9px 7px 10px}
+  .scroll-arrow.is-hidden{transform:translateY(40px)}
+  #shape-yellow-circle-1{--x:-157;--y:29;--w:298;--h:298;--z:306}
+  #shape-black-rect-1{--x:-80;--y:0;--w:480;--h:1185;--z:303}
+  #shape-black-circle-1{--x:10;--y:29;--w:298;--h:298;--z:305}
+  #shape-red-rect-1{--x:163;--y:29;--w:318;--h:298;--z:304}
+  #txt-title{--x:10;--y:367;--w:300;--h:72;--z:307}
+  #txt-early-days-lead{--x:10;--y:528;--w:316;--h:22;--z:308}
+  #txt-early-days{--x:10;--y:528;--w:300;--h:336;--z:309}
+  #txt-design-school-aside{--x:10;--y:887;--w:263;--h:72;--z:310}
+  #txt-systematic-brain{--x:10;--y:984;--w:300;--h:120;--z:311}
+  #txt-six-lead{--x:11;--y:1321;--w:314;--h:22;--z:312}
+  #txt-six{--x:10;--y:1319;--w:300;--h:384;--z:313}
+  #pic-family-house{--x:-13;--y:1727;--w:339;--h:279;--z:314}
+  #pic-father-and-sons{--x:-1;--y:2364;--w:321;--h:207;--z:315}
+  #pic-brothers-christmas{--x:-1;--y:2567;--w:217;--h:170;--z:316}
+  #pic-brothers-trophy{--x:202;--y:2565;--w:118;--h:172;--z:317}
+  #pic-house-construction-crew{--x:118;--y:2006;--w:231;--h:143;--z:318}
+  #pic-house-construction-walls{--x:-13;--y:2006;--w:172;--h:142;--z:319}
+  #txt-personal-system{--x:28;--y:2208;--w:257;--h:96;--z:320}
+  #txt-growing-up{--x:10;--y:2831;--w:300;--h:432;--z:321}
+  #pic-caesar{--x:36;--y:3339;--w:126;--h:86;--z:323}
+  #pic-age-of-empires{--x:-93;--y:3304;--w:127;--h:86;--z:324}
+  #pic-rollercoaster{--x:157;--y:3408;--w:126;--h:86;--z:325}
+  #pic-simcity{display:none}
+  #pic-hand-right{--x:237;--y:3378;--w:35;--h:86;--z:327}
+  #pic-hand-left{--x:277;--y:3374;--w:33;--h:80;--z:322}
+  #pic-rollercoaster-back{display:none}
+  #shape-black-rect-2{--x:-340;--y:3606;--w:1000;--h:5414;--z:302}
+  #pic-bauhaus-dessau{--x:0;--y:3606;--w:320;--h:220;--z:329}
+  #pic-aluminum-city-panels{--x:0;--y:3826;--w:320;--h:156;--z:330}
+  #txt-bauhaus{--x:10;--y:4318;--w:300;--h:336;--z:331}
+  #txt-reach{--x:10;--y:6347;--w:300;--h:240;--z:332}
+  #pic-client-logos{--x:25;--y:6641;--w:264;--h:88;--z:333}
+  #txt-work-and-co{--x:10;--y:6801;--w:300;--h:240;--z:334}
+  #pic-work-examples{--x:0;--y:7071;--w:320;--h:181;--z:335}
+  #txt-every-design-heading{--x:10;--y:7443;--w:184;--h:72;--z:336}
+  #txt-talk-note{--x:10;--y:1205;--w:291;--h:54;--z:411}
+  #txt-every-design{--x:10;--y:7544;--w:300;--h:600;--z:337}
+  #pic-stories{--x:10;--y:8180;--w:300;--h:188;--z:338}
+  #txt-stories-instagram{--x:10;--y:8377;--w:88;--h:48;--z:339}
+  #txt-stories-linkedin{--x:113;--y:8377;--w:94;--h:48;--z:340}
+  #txt-stories-twitter{--x:230;--y:8378;--w:77;--h:48;--z:341}
+  #pic-venn-diagram{--x:-24;--y:8510;--w:369;--h:223;--z:342}
+  #txt-build-heading{--x:10;--y:8741;--w:168;--h:48;--z:343}
+  #txt-break-heading{--x:85;--y:8741;--w:222;--h:48;--z:344}
+  #txt-balance-question{--x:90;--y:8870;--w:140;--h:48;--z:345}
+  #pic-expressive-design-systems{--x:11;--y:9099;--w:208;--h:137;--z:346}
+  #txt-expressive{--x:11;--y:9256;--w:300;--h:336;--z:347}
+  #txt-my-case{--x:11;--y:9623;--w:299;--h:192;--z:348}
+  #pic-world-map-brazil{--x:-1;--y:9847;--w:322;--h:181;--z:349}
+  #pic-ginga{--x:-1;--y:10037;--w:322;--h:181;--z:350}
+  #pic-capoeira{--x:1;--y:10561;--w:320;--h:180;--z:351}
+  #pic-abaporu{--x:0;--y:11389;--w:320;--h:180;--z:352}
+  #pic-niemeyer-museum{--x:0;--y:11631;--w:320;--h:180;--z:353}
+  #pic-sesc-pompeia{--x:0;--y:12385;--w:320;--h:180;--z:354}
+  #pic-sesc-pompeia-window{--x:0;--y:12649;--w:320;--h:180;--z:355}
+  #shape-black-rect-3{--x:-80;--y:12975;--w:480;--h:3010;--z:301}
+  #txt-ruskin{--x:10;--y:13073;--w:300;--h:288;--z:356}
+  #txt-ruskin-credit{--x:10;--y:13381;--w:300;--h:24;--z:357}
+  #txt-ephemeral{--x:10;--y:13480;--w:300;--h:264;--z:358}
+  #pic-signature-moments{--x:0;--y:13954;--w:320;--h:180;--z:359}
+  #txt-product-of-love{--x:10;--y:14164;--w:300;--h:168;--z:360}
+  #txt-product-of-love-heading{--x:10;--y:14422;--w:300;--h:72;--z:361}
+  #shape-yellow-circle-2{--x:10;--y:14530;--w:167;--h:167;--z:362}
+  #shape-yellow-circle-3{--x:11;--y:14947;--w:167;--h:167;--z:365}
+  #shape-yellow-circle-4{--x:14;--y:15435;--w:167;--h:167;--z:368}
+  #shape-red-rect-2{--x:27;--y:14609;--w:85;--h:85;--z:363}
+  #shape-blue-triangle-1{--x:66;--y:14617;--w:107;--h:80;--z:364}
+  #shape-red-circle-1{--x:11;--y:14976;--w:117;--h:117;--z:366}
+  #shape-blue-circle-1{--x:32;--y:15018;--w:74;--h:75;--z:367}
+  #shape-blue-pill-1{--x:94;--y:15497;--w:106;--h:43;--z:369}
+  #shape-red-pill-1{--x:0;--y:15559;--w:106;--h:43;--z:370}
+  #txt-tip-1{--x:10;--y:14730;--w:300;--h:144;--z:371}
+  #txt-tip-2{--x:11;--y:15151;--w:301;--h:216;--z:372}
+  #txt-tip-3{--x:10;--y:15635;--w:300;--h:264;--z:373}
+  #txt-closing{--x:10;--y:16083;--w:310;--h:600;--z:374}
+  #pic-family-house-end{--x:0;--y:16710;--w:194;--h:160;--z:375}
+  #pic-father-and-sons-end{--x:204;--y:16710;--w:247;--h:160;--z:376}
+  #pic-brothers-trophy-end{--x:-3;--y:16882;--w:109;--h:159;--z:377}
+  #pic-brothers-christmas-end{--x:116;--y:16881;--w:204;--h:160;--z:378}
+  #txt-bio{--x:90;--y:17153;--w:220;--h:144;--z:407}
+  #pic-fabricio-teixeira{--x:10;--y:17153;--w:70;--h:70;--z:408}
+  #shape-yellow-circle-5{--x:10;--y:4714;--w:167;--h:167;--z:379}
+  #shape-red-rect-3{--x:27;--y:4793;--w:85;--h:85;--z:380}
+  #shape-blue-triangle-2{--x:66;--y:4801;--w:107;--h:80;--z:381}
+  #shape-yellow-circle-6{--x:10;--y:5187;--w:167;--h:167;--z:383}
+  #shape-red-circle-2{--x:10;--y:5216;--w:117;--h:117;--z:384}
+  #shape-blue-circle-2{--x:31;--y:5258;--w:74;--h:75;--z:385}
+  #shape-yellow-circle-7{--x:11;--y:5661;--w:167;--h:167;--z:387}
+  #shape-blue-pill-2{--x:94;--y:5723;--w:106;--h:43;--z:388}
+  #shape-red-pill-2{--x:0;--y:5785;--w:106;--h:43;--z:389}
+  #txt-principle-1{--x:10;--y:4918;--w:300;--h:168;--z:382}
+  #txt-principle-2{--x:10;--y:5391;--w:300;--h:192;--z:386}
+  #txt-principle-3{--x:13;--y:5861;--w:297;--h:216;--z:390}
+  #txt-archive-credit{--x:45;--y:2746;--w:265;--h:18;--z:391}
+  #txt-bauhaus-credits{--x:10;--y:4204;--w:300;--h:54;--z:392}
+  #pic-aluminum-city-blueprint{--x:0;--y:3981;--w:320;--h:213;--z:393}
+  #txt-work-credits{--x:0;--y:7262;--w:310;--h:36;--z:394}
+  #txt-ginga-intro{--x:10;--y:10245;--w:300;--h:96;--z:395}
+  #txt-ginga{--x:10;--y:10769;--w:300;--h:336;--z:396}
+  #txt-lina{--x:10;--y:12139;--w:300;--h:216;--z:397}
+  #txt-reach-heading{--x:10;--y:6210;--w:290;--h:108;--z:398}
+  #txt-byline{--x:10;--y:450;--w:348;--h:18;--z:399}
+  #video-moments{--x:0;--y:13773;--w:321;--h:181;--z:400}
+  #txt-grupo-corpo-credit{--x:10;--y:11343;--w:174;--h:18;--z:401}
+  #txt-abaporu-credit{--x:10;--y:11579;--w:174;--h:42;--z:402}
+  #txt-niemeyer-credit{--x:10;--y:11821;--w:174;--h:42;--z:403}
+  #txt-havaianas-credit{--x:10;--y:12063;--w:174;--h:36;--z:404}
+  #txt-sesc-credit-1{--x:10;--y:12575;--w:174;--h:54;--z:405}
+  #txt-sesc-credit-2{--x:10;--y:12839;--w:174;--h:54;--z:406}
+  #txt-typeface{--x:90;--y:17475;--w:240;--h:18;--z:409}
+  #pic-havaianas{--x:0;--y:11873;--w:320;--h:179;--z:410}
+  #pic-talk-preview{display:none}
+  #video-parabelo{--x:-1;--y:11153;--w:321;--h:181;--z:413}
+  #video-soccer{--x:0;--y:10371;--w:321;--h:181;--z:414}
+  #txt-unmute{display:none}
+  #pic-arrow{display:none}
+  #txt-donation{--x:90;--y:17311;--w:209;--h:144;--z:417}
+}
