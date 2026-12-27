@@ -51,4 +51,12 @@
     arrow.classList.add('is-hidden');
   }, { passive: true, once: true });
   arrow.addEventListener('click', () => scrollBy({ top: innerHeight / 2, behavior: 'smooth' }));
+
+  // Start the muted soccer video from here: starting it from its URL adds an "Unmute" button
+  const soccer = document.querySelector('#video-soccer iframe');
+  addEventListener('message', (e) => {
+    if (e.origin !== 'https://player.vimeo.com' || e.source !== soccer.contentWindow) return;
+    const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+    if (data.event === 'ready') soccer.contentWindow.postMessage({ method: 'play' }, e.origin);
+  });
 })();
